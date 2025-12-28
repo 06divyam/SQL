@@ -1,0 +1,200 @@
+SQL(Structured Query Language)
+Structured Query Language- SQl is a programming language used to interact with relational databases.
+SQL is a standard language for storing, manipulating and retrieving data in databases.
+Our SQL tutorial will teach you how to use SQL in: MySQL, SQL Server, MS Access, Oracle, Sybase, Informix, Postgres, and other database systems.
+
+Database- It is a collection of data in a format that can be easily accessed.
+Why database- 1.can store large data
+2. features like secutity, scalability etc.
+3. easier to insert, update or delete data
+
+SQL
+Relational database                       
+(data stored in tables)  
+eg. MySQL,Oracle,PostreSQL 
+
+NoSQL
+Non Relational Database (data stored in document/key-val/graphs etc )
+eggg- MongoDb, Cassandra, Neo4j etc.
+
+-> schema means design (column -> design)
+-> rows - tuple (simple row ki information batana)
+
+Our 1st Database
+CREATE DATABASE db_name; used for add file 
+DROP DATABASE db_name; used for delete file 
+USE db_name; jis file me jana hai vaha pr jane ke liye use kerte hai 
+
+Our 1st table
+CREATE TABLE table_name(
+    column_name1 datatype constraint,
+    column_name2 datatype constraint,
+    column_name2 datatype constraint
+);
+
+SELECT * FROM name;
+table kese bani uska bata laga sakte hai 
+
+Database Queries
+CREATE DATABASE db_name;
+CREATE DATABASE IF NOT EXISTS db_name;
+
+DROP DATABASE db_name;
+DROP DATABASE IF EXISTS db_name;
+
+SHOW DATABASE;
+SHOW TABLES;
+
+
+Table Queries
+1. Create Table(schema)-> that means create file in folder 
+CREATE TABLE table_name(
+    column_name1 datatype constraint,
+    column_name2 datatype constraint,
+);
+
+Constraints is the rules for data in the table 
+NOT NULL - columns cannot have a null value
+UNIQUE - all values in column are different 
+DEFAULT - sets the dedailt value of a column 
+CHECK - it can limit the values allowed in a column 
+salary INT DEFAULT 25000
+CONSTRAINT age check CHECK (age >= 18 AND city="Delhi")
+
+Primary Key - makes a column unique & not null but used only for one 
+CREATE TABLE TEMP(
+    id int not null,
+    PRIMARY KEY (id)
+);
+
+Foreign key - prevent actions that would destroy links between tables
+
+CREATE TABLE temp(
+    cust_id int, 
+    FOREIGN KEY (cust_id) references customer(id)
+);
+
+What are Keys - Keys are special columns in the table 
+Primary Keys -> It is a column (or set of columns) in a table that uniquely identifies each row.(a unique id ) there is only 1 pk & it should be NOT null.
+foreign keys -> A foreign key is a column (or set of columns) in a table that refers to the primary key in another table.FKs can have duplicate & null values.
+There can be multiple FKs.
+
+Insert Into table 
+INSERT INTO table_name
+(colname1, colname2)
+VALUES 
+(col1_v1, col2_v1),
+(col1_v2, col2_v2);
+
+Select Command - select & show data from the DB(table kese bani hai voo check kerne ke kaam aata hai )
+Syntax - SELECT col1, col2 FROM table_name;
+syntax(to show all) - SELECT * FROM table_name;(* - all ka symbol hai )
+
+Where Clause - to  sedine some condition
+SELECT col1, col2 FROM table_name
+WHERE condition;
+
+Operators 
+Arithmetic Operators: +, -, *, /, %(modulus)
+Comparison operators: =, !=, >, >=, <, <=
+Logical Operators: AND, OR, NOT, IN , BETWEEN, ALL, LIKE, ANY
+Bitwise operators: &(bitwise AND), | (Bitwise OR)
+
+Frequently used operators
+AND- to check for both condition to be true
+OR - to check for one of the conditions to be true
+BETWEEN- selects for a given range
+IN - matches any value in the list 
+NOT - to negate the given condition
+
+Limit clause
+Sets an upper limit on number of (tuples) rows to be returend
+SELECT col1, col2 FROM table_name
+LIMIT number;
+
+Order by clause
+to sort in ascending (ASC) or descending order(DESC)
+SELECT col1, col2 FROM table_name
+ORDER BY col_name(s) ASC;
+
+Aggregate Function 
+aggregate function perform a calculation on a set of values, and return a single value.
+1. COUNT()
+2. MAX()
+3. MIN()
+4. SUM()
+5. AVG()
+
+GROUP BY Clause
+groups rows that have the same values into summary rows. It collects data from multiple records the result by one or more column.
+SELECT col1, col2
+FROM table_name
+GROUP BY col_name(s);
+* Generally we use group by with some aggregation function.
+
+Having Clause
+Similar to where i.e. apples some condition  on rows.
+But it is used when we want to applt any condtion after grouping
+SELECT col1, col2
+FROM table_name
+group BY col_name(s)
+HAVING condition;
+-> WHERE is for the table, HAVING is for a group 
+-> Grouping is necessary for HAVING 
+
+Genral Order
+SELECT column(s)
+FROM table_name
+WHERE condition 
+GROUP BY column(s)
+HAVING condition 
+ORDER BY column(s) ASC;
+
+Table Queries
+1.update(to update existing rows)
+APDATE table_nameSET col1=val1, col2=val2
+WHERE condition;
+
+2. Delete(to delete existing rows)
+DELETE FROM table_name
+WHERE condition;
+
+3. Alter(to chanege the schema)
+ADD column 
+ALTER TABLE table_name
+ADD COLUMN column_name datatype constraint;
+
+DROP column 
+ALTER TABLE table_name
+DROP COLUMN column_name;
+
+RENAME table
+ALTER TABLE table_name
+RENAME TO new_table_name;
+
+CHANGE column (rename)
+AKTER TABLE table_name
+CHANGE COLUMN old_name new_name new_datatype new_constraint;
+
+MODIFY column(modify datatype/ constraint)
+ALTER TABLE table_name
+MODIFY col_name new_datatype new_constraint;
+
+4. Truncate (to delete tables data)
+TRUNCATE TABLE table_name;
+
+Ques. Create a database for your collge.
+Create a table named teachet to store (id, name subject, salary)
+Insert following data in the Table 
+23,"ajay","math", 50000
+47,"bharat", "chemistry", 45000
+18, "chetan", "english", 60000
+9, "divya", "physics", 75000
+1. select teachers whose salary is more than 55k
+2. rename the salary column of teacher table to ctc
+3. update salary of all teacher by giving them an increment of 25%
+4. add a new colun for teacher called city. The default city should be "gurgaon"
+5. delete the salary columm for teacher table
+
+Ques. Create a table to store student info (roll_no, name, city, marks).
+insert follo

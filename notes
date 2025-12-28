@@ -1,0 +1,22 @@
+MySQL2 Package 
+To connect node with MySQL2
+connection.end(); // to close connection 
+
+Using sql from CLI 
+/usr/local/mysql/bin/mysql -u root -p
+Create schema.sql
+source schema.sql //in CLI
+
+CREATE TABLE user(
+    id VARCHAR(50) PRIMARY KEY,
+    username VARCHAR(50) UNIQUE,
+    email VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(50) NOT NUL
+);
+
+Routing
+GET /-> show no of user in DB 
+GET /user -> show users (email,id, username)
+PATCH / user/:id -> username edit
+POST / user -> new user 
+DELETE /user/:id -> user DELETE

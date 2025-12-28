@@ -1,0 +1,55 @@
+// Middleware
+// It is an intermediary
+
+// Request -> middleware -> response 
+// in Express -> middleware in express are functions that come into play after the server recevies the request and before the response is sent to the client.
+/* Common meddleware function: 
+1. methodOverride
+2. bodyParser
+3. express.static
+4. express.urlencoded
+
+what do middlewares do?
+Middleware funcions can perform the following tasks:
+Execute any code.
+make changes to the request and the response objects
+end the requests-response cycle
+call the next middleware function in the stack.
+ 
+using next
+The next middleware function is commonly denoted by a variable named next.
+app.use((req, res, next) => {
+    console.log('Time:',Date.now())
+    next()
+}) 
+If the current middleware function does not end the ewquest-response cycle, it must call next() to pass control to the next middleware function.
+
+Creating Utility middleware
+logger-> usefull cizo ko console/terminal ke upr print kerwane ko logger kahte hai
+
+API Token as Query String
+let's create a middlewear for an api that checks if the access token was passed in the query string or not.
+
+Multiple Middlewares
+
+Handling Errors
+Express Default Error Handler
+Khud se jo error create ho rhe hai vo handling error kahlate hai
+
+error Handlers
+Error handling middleware
+app.use((err, req, res, next) => {
+    console.log("-----ERROR-----");
+    nexr(err);
+});
+
+Error class
+app.use((err, req, res, next) => {
+    let { status = 500, message = "SOME ERROR" } = err;
+    res.status(status).send(message);
+    });
+
+Error Class
+Create an admin route & send an error with a 403 status code.    
+
+*/
